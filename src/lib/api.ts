@@ -1,16 +1,21 @@
 /**
  * Cliente API y manejo del token de autenticación.
- * Base URL: VITE_API_URL o http://localhost:4000
+ * Base URL: VITE_API_URL (en producción .env.production → https://optim-back.onrender.com)
+ * o http://localhost:4000 en desarrollo.
  */
 
 const STORAGE_KEY = "optim_token";
 
+const DEFAULT_API_URL = "http://localhost:4000";
+const PRODUCTION_API_URL = "https://optim-back.onrender.com";
+
 export function getApiUrl(): string {
   const base = import.meta.env.VITE_API_URL;
-  if (base && typeof base === "string") {
-    return base.replace(/\/$/, "");
+  if (base && typeof base === "string" && base.trim()) {
+    return base.trim().replace(/\/$/, "");
   }
-  return "http://localhost:4000";
+  // En build de producción (deploy) siempre Render; en dev localhost
+  return import.meta.env.PROD ? PRODUCTION_API_URL : DEFAULT_API_URL;
 }
 
 export function getToken(): string | null {
