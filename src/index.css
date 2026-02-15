@@ -1,0 +1,254 @@
+/* OPTIM Design System - Modern UI */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Background & Surface - softer, modern */
+    --background: 220 20% 97%;
+    --foreground: 220 25% 12%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 12%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 12%;
+    
+    /* Primary - modern indigo/slate */
+    --primary: 224 76% 48%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 25% 25%;
+    
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 46%;
+    
+    /* Accent - warm amber */
+    --accent: 34 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 25% 10%;
+    
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+    
+    --critical-high: 0 72% 51%;
+    --critical-medium: 38 92% 50%;
+    --critical-low: 142 72% 29%;
+    
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 224 76% 48%;
+    
+    /* Modern radius - more rounded */
+    --radius: 0.75rem;
+    
+    --sidebar-background: 224 30% 12%;
+    --sidebar-foreground: 220 20% 95%;
+    --sidebar-primary: 34 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 224 30% 20%;
+    --sidebar-accent-foreground: 220 20% 95%;
+    --sidebar-border: 224 25% 20%;
+    --sidebar-ring: 34 100% 50%;
+    
+    --chart-1: 224 76% 48%;
+    --chart-2: 34 100% 50%;
+    --chart-3: 160 84% 39%;
+    --chart-4: 199 89% 48%;
+    --chart-5: 280 65% 60%;
+  }
+
+  /* Dark mode - tema oscuro moderno (estilo preferido del cliente) */
+  .dark {
+    --background: 224 28% 8%;
+    --foreground: 210 20% 96%;
+    
+    --card: 224 25% 11%;
+    --card-foreground: 210 20% 96%;
+    
+    --popover: 224 25% 11%;
+    --popover-foreground: 210 20% 96%;
+    
+    --primary: 34 100% 52%;
+    --primary-foreground: 224 28% 8%;
+    
+    --secondary: 224 22% 16%;
+    --secondary-foreground: 210 20% 92%;
+    
+    --muted: 224 22% 14%;
+    --muted-foreground: 215 15% 58%;
+    
+    --accent: 34 100% 52%;
+    --accent-foreground: 224 28% 8%;
+    
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --success: 160 70% 42%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 52%;
+    --warning-foreground: 224 28% 8%;
+    
+    --info: 199 85% 52%;
+    --info-foreground: 0 0% 100%;
+    
+    --border: 224 22% 18%;
+    --input: 224 22% 14%;
+    --ring: 34 100% 52%;
+    
+    --sidebar-background: 224 32% 6%;
+    --sidebar-foreground: 210 20% 94%;
+    --sidebar-primary: 34 100% 52%;
+    --sidebar-primary-foreground: 224 28% 8%;
+    --sidebar-accent: 224 25% 14%;
+    --sidebar-accent-foreground: 210 20% 96%;
+    --sidebar-border: 224 22% 14%;
+    --sidebar-ring: 34 100% 52%;
+    
+    --chart-1: 34 100% 52%;
+    --chart-2: 224 76% 55%;
+    --chart-3: 160 70% 42%;
+    --chart-4: 199 85% 52%;
+    --chart-5: 280 65% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+  
+  .font-mono, .tabular-nums {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/35;
+  }
+
+  /* Inputs, select, textarea: texto siempre visible en modo oscuro */
+  .dark input,
+  .dark select,
+  .dark textarea {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--input));
+  }
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+
+}
+
+/* Inputs con bg-white: forzar fondo y texto visibles en oscuro */
+.dark input.bg-white,
+.dark input[class*="bg-white"] {
+  background-color: hsl(var(--input)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+@layer components {
+  .result-value {
+    @apply text-2xl sm:text-3xl font-bold font-mono tabular-nums tracking-tight;
+  }
+  
+  .data-grid {
+    @apply grid gap-4;
+  }
+  
+  .data-grid-3 {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4;
+  }
+  
+  .data-grid-4 {
+    @apply grid grid-cols-2 sm:grid-cols-4 gap-4;
+  }
+  
+  .section-spacing {
+    @apply space-y-8;
+  }
+  
+  .card-elevated {
+    @apply bg-card shadow-elevated border border-border/60 rounded-xl;
+  }
+  
+  .card-result {
+    @apply bg-gradient-to-br from-primary/[0.06] to-primary/[0.02] border-primary/20 rounded-xl;
+  }
+  
+  .input-group {
+    @apply space-y-1.5;
+  }
+  
+  .input-label {
+    @apply text-sm font-medium text-muted-foreground;
+  }
+  
+  .badge-critical-high {
+    @apply bg-destructive text-destructive-foreground;
+  }
+  
+  .badge-critical-medium {
+    @apply bg-warning text-warning-foreground;
+  }
+  
+  .badge-critical-low {
+    @apply bg-success text-success-foreground;
+  }
+  
+  /* Modern card surface */
+  .card-modern {
+    @apply rounded-xl border border-border/80 bg-card shadow-soft;
+  }
+  
+  /* Glass-like surface */
+  .surface-glass {
+    @apply bg-white/80 dark:bg-card/80 backdrop-blur-xl border border-border/60;
+  }
+}
+
+@layer utilities {
+  .theme-transition {
+    @apply transition-colors duration-300;
+  }
+  
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+}
